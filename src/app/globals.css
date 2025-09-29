@@ -1,0 +1,560 @@
+@import "tailwindcss";
+
+/* ===== 现代化设计系统 - 主题变量 ===== */
+@theme inline {
+  /* 主色调 - 深紫色系列 */
+  --color-primary: #5b21b6;
+  --color-primary-light: #7c3aed;
+  --color-primary-dark: #4c1d95;
+  --color-primary-foreground: #ffffff;
+  
+  /* 辅助色 - 活力橙 */
+  --color-secondary: #f97316;
+  --color-secondary-light: #fb923c;
+  --color-secondary-dark: #ea580c;
+  --color-secondary-foreground: #ffffff;
+  
+  /* 背景色 - 柔和渐变灰 */
+  --color-background: #f8fafc;
+  --color-background-light: #ffffff;
+  --color-background-dark: #e2e8f0;
+  --color-foreground: #1e293b;
+  --color-foreground-light: #475569;
+  --color-foreground-muted: #64748b;
+  
+  /* 状态色 */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* 玻璃态效果 */
+  --color-glass: rgba(255, 255, 255, 0.75);
+  --color-glass-dark: rgba(10, 15, 23, 0.75);
+  --color-glass-border: rgba(255, 255, 255, 0.2);
+  --color-glass-border-dark: rgba(255, 255, 255, 0.08);
+  
+  /* 边框和输入框 */
+  --color-border: #e2e8f0;
+  --color-border-dark: #cbd5e1;
+  --color-input: #f1f5f9;
+  
+  /* 阴影层级 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* 圆角 */
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* 字体 */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* 间距 */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  
+  /* 动画曲线 */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+} 
+
+/* 深色模式主题 */
+@media (prefers-color-scheme: dark) {
+  @theme inline {
+    --color-background: #0f172a;
+    --color-background-light: #1e293b;
+    --color-background-dark: #020617;
+    --color-foreground: #f8fafc;
+    --color-foreground-light: #cbd5e1;
+    --color-foreground-muted: #94a3b8;
+    
+    --color-primary: #8b5cf6;
+    --color-primary-light: #a78bfa;
+    --color-primary-dark: #7c3aed;
+    
+    --color-border: #334155;
+    --color-border-dark: #475569;
+    --color-input: #1e293b;
+    
+    --color-glass: rgba(15, 23, 42, 0.8);
+    --color-glass-dark: rgba(8, 14, 28, 0.9);
+    --color-glass-border: rgba(255, 255, 255, 0.08);
+    --color-glass-border-dark: rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ===== 基础重置和全局样式 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ===== 自定义滚动条 ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background-dark);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-foreground-muted);
+  border-radius: var(--radius-full);
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground-light);
+}
+
+/* ===== 文本选择样式 ===== */
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* ===== 链接样式 ===== */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+  text-decoration: underline;
+}
+
+/* ===== 按钮基础样式 ===== */
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  padding: 0;
+}
+
+/* ===== 图片基础样式 ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 毛玻璃效果 - 现代化设计 */
+.glass-effect {
+  background: var(--color-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s var(--ease-in-out);
+}
+
+.glass-effect:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.glass-effect-dark {
+  background: var(--color-glass-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-glass-border-dark);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s var(--ease-in-out);
+}
+
+.glass-effect-dark:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* 游戏通用容器 */
+.game-container {
+  max-width: 4xl;
+  margin: 0 auto;
+  padding: var(--spacing-4);
+}
+
+.game-board {
+  display: grid;
+  gap: var(--spacing-2);
+}
+
+@media (min-width: 640px) {
+  .game-board {
+    gap: var(--spacing-4);
+  }
+}
+
+.game-button {
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: all 0.3s var(--ease-in-out);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: var(--color-primary-foreground);
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px -3px rgba(91, 33, 182, 0.3);
+}
+
+.game-button::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent
+  );
+  transform: rotate(30deg);
+  animation: shine 2s infinite;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) rotate(30deg); }
+}
+
+.game-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(91, 33, 182, 0.4);
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+}
+
+.game-button:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 5px 15px -3px rgba(91, 33, 182, 0.4);
+}
+
+/* 次要按钮变体 */
+.game-button-secondary {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-light));
+  box-shadow: 0 4px 15px -3px rgba(249, 115, 22, 0.3);
+}
+
+.game-button-secondary:hover {
+  box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.4);
+  background: linear-gradient(135deg, var(--color-secondary-light), var(--color-secondary));
+}
+
+.game-card {
+  background: var(--color-background);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: all 0.3s var(--ease-in-out);
+  position: relative;
+  border: 1px solid var(--color-border);
+  isolation: isolate;
+}
+
+/* 卡片顶部装饰条 */
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  z-index: 1;
+}
+
+/* 卡片悬停效果 */
+.game-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-6px);
+  border-color: var(--color-primary-light);
+}
+
+/* 卡片激活状态 */
+.game-card:active {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 卡片渐变背景效果 */
+.game-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(91, 33, 182, 0.03), rgba(249, 115, 22, 0.03));
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-in-out);
+  z-index: -1;
+}
+
+.game-card:hover::after {
+  opacity: 1;
+}
+
+/* 游戏动画基础类 */
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bounce-in {
+  animation: bounceIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 增强动画效果 */
+.pulse-in {
+  animation: pulseIn 2s infinite;
+}
+
+@keyframes pulseIn {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.glow-effect {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+  }
+  to {
+    box-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary), 0 0 30px var(--color-primary);
+  }
+}
+
+.float-effect {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* 游戏特定样式 */
+.mole-hole {
+  aspect-ratio: 1;
+  background-color: var(--color-secondary);
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--color-border);
+}
+
+.mole-hole:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px -4px rgb(0 0 0 / 0.1);
+}
+
+.mole-hole:active {
+  transform: scale(0.98);
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 4rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.memory-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right, 
+    transparent, 
+    rgba(255, 255, 255, 0.2), 
+    transparent
+  );
+  transform: rotate(30deg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.memory-card:hover {
+  box-shadow: 0 15px 30px -5px rgb(0 0 0 / 0.2);
+  background-color: rgb(from var(--color-primary) r g b / 0.9);
+  transform: translateY(-3px);
+}
+
+.memory-card:hover::before {
+  opacity: 1;
+  animation: shine 2s infinite;
+}
+
+/* 额外的现代UI组件 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+.shadow-neon {
+  box-shadow: 0 0 5px var(--color-primary), 0 0 10px var(--color-primary);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-primary), #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 3D 效果 */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  display: inline-block;
+  width: 2rem;
+  height: 2rem;
+  border: 4px solid var(--color-secondary);
+  border-top-color: var(--color-primary);
+  border-radius: 9999px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-foreground);
+}
